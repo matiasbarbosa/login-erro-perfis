@@ -45,7 +45,7 @@ Os mesmos dados ficam em CSV em `data/processed/`.
 | sdk_origem | `texto` quando extraída do chamado; `sdk_max_do_modelo` quando imputada; vazio se desconhecida |
 | app_version | versão do app citada no texto |
 | rede | wifi, 4g, 5g, nao_informado |
-| classe_erro | tecnico, conta_cadastro, indefinido |
+| classe_erro | `tecnico` (valor interno; no texto: **falha de funcionamento** = o app não funcionou como deveria: tela branca, fechamento, biometria, código de verificação, conexão etc.), `conta_cadastro` (senha, matrícula, bloqueio; independe do aparelho), `indefinido` |
 | subtipo_erro | ver `error_class` |
 
 ## error_class — regras de classificação (ordem importa)
@@ -59,7 +59,7 @@ Os mesmos dados ficam em CSV em `data/processed/`.
 | coluna | descrição |
 | --- | --- |
 | dimensao / grupo | ex.: `marca_android` / `Motorola \| 15` |
-| afetados | participantes distintos com incidente técnico |
+| afetados | participantes distintos com incidente de falha de funcionamento |
 | incidentes | número de chamados |
 | base | aparelhos ativos do grupo (conectados nos últimos 30 dias) (estimado quando envolve versão do Android) |
 | taxa_por_mil | afetados por mil aparelhos |
@@ -100,7 +100,7 @@ sem modelo, sem marca e de iPhone.
 | chip / chip_fab / ram | SoC, fabricante do chip, memória do modelo no Play Console |
 | android_play | versões do Android que o modelo tem no Play Console |
 | android_periodo | versões listadas no catálogo para o modelo; não confirmam o sistema usado nos casos |
-| ocorrencias / ocorrencias_tecnicas / afetados | incidentes de login em Android, os técnicos e participantes distintos |
+| ocorrencias / ocorrencias_tecnicas / afetados | incidentes de login em Android, as falhas de funcionamento e participantes distintos |
 | base, taxa_por_mil, ic_inf, ic_sup | aparelhos ativos, taxa e IC 95% exato de Poisson |
 | taxa_ajustada | (afetados + taxa geral x 500) / (base + 500), por mil; ordena o ranking |
 | risco_relativo, p_valor, p_ajustado, significativo | contra os demais perfis; binomial unilateral + Benjamini-Hochberg |

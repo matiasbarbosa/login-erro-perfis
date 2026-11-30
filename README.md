@@ -70,7 +70,7 @@ data/processed/           bases tratadas e resultados (CSV)
 1. **Ingestão** — catálogo do Play Console (989 modelos ativos, 88.908 aparelhos) e
    incidentes (simulados ou anonimizados na origem).
 2. **Limpeza e tratamento** — ver seção abaixo.
-3. **Rastreabilidade** — tabela `lineage` (funil: total → técnicos → casados ao catálogo →
+3. **Rastreabilidade** — tabela `lineage` (funil: total → falhas de funcionamento → casados ao catálogo →
    com versão do Android → participantes distintos).
 4. **Análise** — taxa de participantes afetados por mil aparelhos, por grupo, com IC 95%
    exato de Poisson; teste binomial exato do grupo contra a base; correção de
@@ -98,7 +98,7 @@ data/processed/           bases tratadas e resultados (CSV)
   (maior correspondência vence), priorizando o campo "marca/modelo".
 - **Texto com acentos perdidos** (export CSV do ServiceNow): as regras usam `.` no lugar de
   letras acentuadas.
-- **Classificação do erro** por regras (`error_class`): técnico × conta/cadastro × fora do
+- **Classificação do erro** por regras (`error_class`): falha de funcionamento × conta/cadastro × fora do
   escopo × indefinido, com subtipos (retorno à tela inicial, erro AUTH, código de verificação…).
 - **Incidente ≠ pessoa**: as taxas usam participantes distintos (pseudônimo gerado do CPF; o
   `caller_id` do ServiceNow é o atendente, então sem CPF cada incidente conta como 1 pessoa).
@@ -124,8 +124,8 @@ data/processed/           bases tratadas e resultados (CSV)
 ## Prioridade de investigação: Android 15 no moto g35 5G
 
 O **Android 15 no moto g35 5G é a primeira hipótese para testes**, não uma versão
-comprovadamente responsável pelas falhas. Na análise real, os chamados técnicos desse modelo
-não citam a versão do Android. Entre os 201 chamados técnicos Android, só dois a citam.
+comprovadamente responsável pelas falhas. Na análise real, os chamados de falha de funcionamento desse modelo
+não citam a versão do Android. Entre os 201 chamados de falha de funcionamento Android, só dois a citam.
 O catálogo informa versões suportadas por modelo, não a versão instalada em cada aparelho.
 
 Na configuração `REGRA_SDK = "max"`, versões ausentes são imputadas pela versão mais recente

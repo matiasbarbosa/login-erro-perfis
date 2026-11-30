@@ -7,7 +7,7 @@
 - modelo do aparelho: casamento do texto normalizado com apelidos gerados a
   partir do catálogo do Play Console (tabela model_mapping);
 - versão do Android, versão do app e rede: expressões regulares;
-- classe do erro (técnico x conta/cadastro x fora do escopo): regras ordenadas
+- classe do erro (falha de funcionamento x conta/cadastro x fora do escopo): regras ordenadas
   (tabela error_class).
 
 As expressões usam "." no lugar de letras acentuadas porque parte dos exports
@@ -40,7 +40,7 @@ REGRAS = [
      r"redefinir (a )?senha|trocar (a )?senha|cadastrar (nova )?senha|erro de senha", "conta_cadastro", "senha"),
     (r"dados inv.lidos|dados divergentes|dados informados incorretamente|atualiza..o cadastral|meu cadastro",
      "conta_cadastro", "dados_cadastrais"),
-    # técnico
+    # falha de funcionamento (valor interno: "tecnico")
     (r"(volta|voltando|devolv\w*|retorn\w*)\s(para|pra|ao?|.)?\s?(a |.)?\s?(tela|p.gina) (inicial|de login|de identifica..o)|"
      r"(retorn\w*|volta\w*) (ao|para o) in.cio|volta (para|pra) (colocar|digitar|pedir)|"
      r"n.o (consegue )?avan.a\w* da tela|acesso (foi )?cancelado|voc. cancelou|looping|loop|reinicia|"

@@ -1,6 +1,6 @@
 """Análise estatística: taxas por grupo x taxa geral e modelo de Poisson.
 
-Unidade de contagem: participantes distintos com incidente TÉCNICO cujo
+Unidade de contagem: participantes distintos com incidente de FALHA DE FUNCIONAMENTO cujo
 aparelho foi casado com o catálogo (um participante com 3 chamados conta 1).
 Denominador: base de instalação do Play Console (aparelhos ativos: dispositivos Android com o app instalado que se conectaram aos servidores do Google nos últimos 30 dias).
 
@@ -47,7 +47,7 @@ def populacao(cat: pd.DataFrame, dsdk: pd.DataFrame) -> pd.DataFrame:
 
 
 def preparar_incidentes(inc: pd.DataFrame, pop: pd.DataFrame) -> pd.DataFrame:
-    """Incidentes técnicos em Android. A marca vem do modelo (se casado) ou do texto;
+    """Incidentes de falha de funcionamento em Android. A marca vem do modelo (se casado) ou do texto;
     modelo, RAM e SoC só existem quando o modelo foi casado ao catálogo."""
     attrs = pop.drop_duplicates("model_id").set_index("model_id")[["marca", "modelo", "ram_faixa", "soc_fab"]]
     t = inc[inc["classe_erro"] == "tecnico"].copy()
@@ -113,7 +113,7 @@ def taxas(tec: pd.DataFrame, pop: pd.DataFrame, k_min: int = config.K_MIN) -> pd
 
 
 def taxa_geral(tec: pd.DataFrame, cat: pd.DataFrame) -> float:
-    """Participantes com incidente técnico em Android por mil aparelhos ativos do Google Play Console."""
+    """Participantes com incidente de falha de funcionamento em Android por mil aparelhos ativos do Google Play Console."""
     return 1000 * tec["participante_pseud"].nunique() / cat["install_n"].sum()
 
 

@@ -2,7 +2,7 @@
 
 Um perfil é um modelo do catálogo (nome sem o sufixo 5G/4G) com seus atributos
 (marca, chip, RAM, versões do Android). Para cada perfil: ocorrências de login
-em Android, ocorrências técnicas, participantes afetados, taxa por mil aparelhos
+em Android, ocorrências de falha de funcionamento, participantes afetados, taxa por mil aparelhos
 com IC 95% exato de Poisson, risco relativo contra os demais perfis, teste
 binomial exato com correção de Benjamini-Hochberg e status.
 

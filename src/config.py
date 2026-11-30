@@ -61,7 +61,7 @@ CENARIO = {
     # grupo de maior incidência na análise real: Motorola com chip Unisoc
     # (moto g35 5G, moto e13...).
     "culpado": {"brand": "motorola", "soc_fab": "Unisoc"},
-    "multiplicador_culpado": 12.3,  # reproduz a fatia real do grupo (~15% dos técnicos com modelo)
+    "multiplicador_culpado": 12.3,  # reproduz a fatia real do grupo (~15% das falhas de funcionamento com modelo)
     "multiplicador_marca": 1.7,          # demais Motorola
     "prop_ios": 0.065,
     "classes_android": {"tecnico": 0.773, "indefinido": 0.154, "conta_cadastro": 0.073},

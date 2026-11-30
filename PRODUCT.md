@@ -17,7 +17,7 @@ web
   fontes, tratamento e limpeza, cumprimento da LGPD, honestidade sobre dados simulados e
   acessibilidade das visualizações. Abre o dashboard para conferir se o método se sustenta,
   não para operar.
-- **Principal: a equipe técnica do parceiro (time do app e suporte da EPX).** Precisa saber
+- **Principal: a equipe de tecnologia do parceiro (time do app e suporte da EPX).** Precisa saber
   quais perfis de aparelho Android (marca, modelo, versão do Android, versão do app, RAM, chip,
   rede) concentram as falhas de login *em taxa, não em volume*, para priorizar onde investigar.
   Usa os resultados reais na execução local; a versão publicada demonstra o método.
@@ -84,7 +84,7 @@ ao produto acadêmico.
   incidentes cobrem um período.
 - Reprodutibilidade: semente fixa em `src/config.py`, README, `requirements.txt`, scripts
   versionados.
-- Terminologia: "participantes" (não "clientes" ou "usuários"), "incidentes", "técnico" versus
+- Terminologia: "participantes" (não "clientes" ou "usuários"), "incidentes", "falha de funcionamento" (o app não funcionou como deveria; no código aparece como `tecnico`) versus
   "conta/cadastro", "taxa por mil aparelhos", "acima do esperado (FDR < 5%)".
 - Uso acadêmico dos dados autorizado pelo parceiro (registro no Plano de Ação, fora do
   repositório). Entregáveis públicos seguem com base simulada e agregados, por sigilo.

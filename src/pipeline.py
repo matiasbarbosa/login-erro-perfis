@@ -47,11 +47,11 @@ def funil(inc: pd.DataFrame, tec: pd.DataFrame) -> pd.DataFrame:
         ("Incidentes exportados", total),
         ("Falhas de login (exclui outros serviços)", len(login)),
         ("... em Android (exclui iOS e sem plataforma)", len(android)),
-        ("... classificadas como técnicas", len(tec)),
+        ("... classificadas como falha de funcionamento", len(tec)),
         ("... com marca identificada", int(tec["marca"].notna().sum())),
         ("... com modelo casado ao catálogo Play Console (R2)", int(tec["model_id"].notna().sum())),
         ("... com versão do Android citada no texto", sdk_txt),
-        ("Participantes distintos (técnicas em Android)", tec["participante_pseud"].nunique()),
+        ("Participantes distintos (falha de funcionamento em Android)", tec["participante_pseud"].nunique()),
     ]
     return pd.DataFrame([{"ordem": i + 1, "etapa": e, "n": n, "pct_total": 100 * n / total}
                          for i, (e, n) in enumerate(etapas)])
@@ -82,7 +82,7 @@ def main() -> None:
     pop = analise.populacao(cat, dsdk)
     tec = analise.preparar_incidentes(inc, pop)
     tx = analise.taxas(tec, pop)
-    print(f"    taxa geral (técnicos em Android): {analise.taxa_geral(tec, cat):.2f} por mil aparelhos")
+    print(f"    taxa geral (falha de funcionamento em Android): {analise.taxa_geral(tec, cat):.2f} por mil aparelhos")
 
     print("4/6 Modelo de Poisson")
     poi = analise.modelo_poisson(tec, pop)

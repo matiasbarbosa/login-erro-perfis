@@ -271,7 +271,7 @@ def br(v, casas=0):
 
 
 st.markdown(f"""<div class="resumo"><span><b>{br(len(inc))}</b> incidentes</span>
-<span><b>{br(len(tec))}</b> técnicos em Android</span>
+<span><b>{br(len(tec))}</b> falha de funcionamento em Android</span>
 <span><b>{br(tec['participante_pseud'].nunique())}</b> participantes nesses casos</span>
 <span>taxa geral <b>{br(1000 * tec['participante_pseud'].nunique() / base_total if base_total else None, 1)}</b> por mil aparelhos</span>
 <span>perfis críticos: <b>{n_crit}</b></span>
@@ -381,7 +381,7 @@ def aba_taxas():
 @st.fragment
 def aba_grafo():
     st.markdown("Cada nó é um atributo (marca, modelo, chip, Android, versão do app, RAM, tipo de erro). Dois atributos "
-                "ficam ligados quando aparecem **no mesmo incidente técnico**; a espessura é o número de incidentes. "
+                "ficam ligados quando aparecem **no mesmo incidente de falha de funcionamento**; a espessura é o número de incidentes. "
                  "**Lift** maior que 1 indica que o atributo aparece nos incidentes mais do que sua participação na base.")
     st.caption("Os nós de Android podem usar versões imputadas pelo catálogo, não informadas no chamado.")
     if arestas.empty or nos.empty or arestas["peso"].dropna().empty:
@@ -471,7 +471,7 @@ def aba_sobre():
 - O Play Console é uma foto de um momento; os incidentes cobrem um período.
 - A ferramenta IBM Instana não compõe a base acadêmica: consultas operacionais ocorrem somente no ambiente de trabalho;
   nenhum dado do Instana é exibido aqui.
-- Resultados indicam **associação**, não causa. A hipótese técnica de cada perfil precisa ser validada pelo time do app.
+- Resultados indicam **associação**, não causa. A hipótese de causa de cada perfil precisa ser validada pelo time do app.
 - iOS fica fora das taxas, por falta de catálogo.
 
 #### Privacidade (LGPD)
@@ -489,9 +489,9 @@ pseudônimos (HMAC com chave mantida pelo parceiro). Grupos com menos de {config
             grafico(fig)
         sub = (tec.assign(sintoma=tec["subtipo_erro"].map(SINTOMAS)).groupby("sintoma").size()
                .reset_index(name="n").sort_values("n"))
-        st.markdown("#### Sintomas nos casos técnicos em Android")
+        st.markdown("#### Sintomas nos casos de falha de funcionamento em Android")
         if sub.empty:
-            st.info("Não há casos técnicos em Android com sintoma classificado.")
+            st.info("Não há casos de falha de funcionamento em Android com sintoma classificado.")
         else:
             fig = px.bar(sub, x="n", y="sintoma", orientation="h", labels={"n": "incidentes", "sintoma": ""},
                          color_discrete_sequence=[TEAL])

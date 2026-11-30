@@ -1,6 +1,6 @@
 """Grafo de atributos por co-ocorrência (NetworkX).
 
-Cada incidente técnico vira um conjunto de nós (marca, modelo, versão do
+Cada incidente de falha de funcionamento vira um conjunto de nós (marca, modelo, versão do
 Android, versão do app, faixa de RAM, rede, subtipo do erro). Dois nós ficam
 ligados quando aparecem no mesmo incidente; o peso é o número de incidentes.
 

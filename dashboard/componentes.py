@@ -415,7 +415,7 @@ function painel() {
     <div id="rolagem">
     ${d.poucos ? `<p class="aviso-poucos">Menos de __KMIN__ participantes: números detalhados omitidos por privacidade.</p>` : ''}
     <details open><summary>Ocorrências ${SETA}</summary><dl>
-      ${item('Participantes afetados', d.afet, 'grande', 'Número de participantes distintos com incidente técnico identificado neste perfil.')}
+      ${item('Participantes afetados', d.afet, 'grande', 'Número de participantes distintos com incidente de falha de funcionamento identificado neste perfil.')}
       ${item('Ocorrências de login (Android)', d.ocorr, '', 'Quantidade de incidentes de login registrados para este perfil em dispositivos Android.')}
       ${item('Ativo', d.base, '', 'No Google Play Console, indica dispositivos Android com o app instalado que se conectaram aos servidores do Google pelo menos uma vez nos últimos 30 dias. Não representa usuários nem uso do app.')}
       ${item('Taxa por mil aparelhos', d.taxa ? `${d.taxa} <span style="color:#5b6670">(IC 95%: ${d.ic})</span>` : null, '', 'Participantes afetados por mil aparelhos ativos. O intervalo entre parênteses é o intervalo de confiança de 95%.')}
