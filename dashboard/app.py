@@ -243,7 +243,7 @@ prioridade = prioridade_de_teste(regs)
 if fonte == "simulado":
     st.markdown(f'<div class="faixa sim"><b>Dados de incidentes simulados.</b> O catálogo de aparelhos é real '
                 f'(Google Play Console). Os incidentes foram gerados pelo simulador do projeto, calibrado só com '
-                f'proporções agregadas da análise real. Nenhum incidente exibido aqui é real. Fonte: {origem}.</div>',
+                f'proporções agregadas da análise real. Nenhum incidente exibido aqui associa a uma pessoa real. Fonte: {origem}.</div>',
                 unsafe_allow_html=True)
 else:
     st.markdown(f'<div class="faixa real"><b>Incidentes reais anonimizados, exibição local.</b> Sem nomes, CPF, '
